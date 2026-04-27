@@ -1,50 +1,90 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+Version change: N/A -> 1.0.0
+Modified principles:
+- Template principle 1 -> I. 명확성과 단순성 우선
+- Template principle 2 -> II. 테스트 가능한 구현
+- Template principle 3 -> III. 유지보수 가능한 코드 품질
+- Template principle 4 -> IV. 성능과 자원 효율
+- Template principle 5 -> V. 재현성과 예측 가능성
+Added sections:
+- 품질 및 검증 기준
+- 개발 워크플로
+Removed sections:
+- 템플릿 예시 주석과 미정 플레이스홀더
+Templates requiring updates:
+- ✅ .specify/templates/plan-template.md
+- ✅ .specify/templates/spec-template.md
+- ✅ .specify/templates/tasks-template.md
+Follow-up TODOs: None
+-->
+# notification-server Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. 명확성과 단순성 우선
+모든 구현은 읽는 사람이 의도를 빠르게 이해할 수 있는 구조를 유지해야 한다.
+불필요한 추상화, 과도한 계층 분리, 사용되지 않는 확장 지점은 금지한다.
+복잡성이 필요한 경우 계획 문서에 대안과 선택 사유를 명시해야 한다.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. 테스트 가능한 구현
+기능은 동작 여부만으로 완료될 수 없으며, 재현 가능한 테스트로 검증되어야 한다.
+새 기능, 결함 수정, 회귀 위험이 있는 변경은 단위 테스트 또는 통합 테스트를 포함해야 한다.
+외부 시스템과의 연동, 비동기 처리, 장애 흐름은 통합 테스트나 계약 테스트로 검증해야 한다.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. 유지보수 가능한 코드 품질
+함수와 모듈은 단일 책임을 갖고 입력, 출력, 실패 조건이 예측 가능해야 한다.
+중복은 의미 있는 공통 규칙이 확인될 때 제거하며, 단순한 우연의 유사성만으로
+추상화하지 않는다. 공개 인터페이스와 주요 오류 경로는 호출자가 오해하지 않도록
+명확한 이름과 타입, 검증 로직을 가져야 한다.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. 성능과 자원 효율
+성능 요구사항은 기능 계획 단계에서 명시해야 하며, 사용자 경험이나 운영 안정성에
+영향을 주는 경로는 측정 가능한 기준을 가져야 한다. 데이터베이스 조회, 네트워크 호출,
+반복 처리, 배치 작업은 불필요한 중복 작업과 확장성 저하를 만들지 않아야 한다.
+성능 최적화는 측정 결과 또는 명확한 병목 근거를 기반으로 수행해야 한다.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. 재현성과 예측 가능성
+개발, 테스트, 배포 절차는 다른 사람이 같은 결과를 재현할 수 있어야 한다.
+환경 변수, 외부 의존성, 시간 의존 로직, 임의성은 명시적으로 제어해야 한다.
+함수는 숨겨진 부작용을 최소화하고, 동일한 입력과 동일한 상태에서 같은 결과를
+반환하도록 설계해야 한다.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## 품질 및 검증 기준
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+모든 기능 명세는 수용 기준, 테스트 관점, 성능 또는 운영 제약을 포함해야 한다.
+구현 계획은 헌장 원칙을 위반하지 않음을 확인하고, 위반이 불가피한 경우 근거와
+더 단순한 대안을 기각한 이유를 기록해야 한다.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+코드 변경은 다음 기준을 충족해야 한다.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+- 핵심 동작과 오류 경로가 테스트로 검증되어야 한다.
+- 테스트는 로컬에서 반복 실행 가능해야 하며 외부 상태에 과도하게 의존하지 않아야 한다.
+- 성능 요구사항이 있는 변경은 측정 방법과 허용 기준을 문서화해야 한다.
+- 함수와 모듈의 이름, 경계, 책임은 구현 의도를 드러내야 한다.
+- 불필요한 복잡성은 리뷰에서 결함과 동일한 수준의 수정 대상으로 취급한다.
+
+## 개발 워크플로
+
+기능 개발은 명세, 계획, 작업 분해, 구현, 검증 순서로 진행한다. 각 단계의 산출물은
+이전 단계의 요구사항과 헌장 원칙을 추적할 수 있어야 한다.
+
+리뷰는 코드 스타일 확인에 머무르지 않고 유지보수성, 테스트 충분성, 성능 영향,
+재현 가능성을 검토해야 한다. 구현 완료 전에는 관련 테스트를 실행하고 결과를
+기록해야 한다. 테스트 실행이 불가능한 경우 그 사유와 대체 검증 방법을 명시해야 한다.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+이 헌장은 프로젝트의 기술적 의사결정과 산출물 작성 기준보다 우선한다. 명세, 계획,
+작업 목록, 코드 리뷰는 이 헌장에 대한 준수 여부를 확인해야 한다.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+헌장 개정은 변경 의도, 영향을 받는 원칙 또는 섹션, 관련 템플릿 수정 여부를 함께
+기록해야 한다. 원칙의 의미를 바꾸거나 새 원칙을 추가하는 변경은 MINOR 버전을
+증가시킨다. 기존 원칙을 제거하거나 호환되지 않게 재정의하는 변경은 MAJOR 버전을
+증가시킨다. 문구 명확화, 오탈자 수정, 의미 변화가 없는 보완은 PATCH 버전을
+증가시킨다.
+
+모든 계획 문서는 구현 전 Constitution Check를 통과해야 한다. 릴리스 또는 병합 전에는
+테스트 실행 결과, 알려진 미검증 영역, 성능 관련 영향이 검토되어야 한다.
+
+**Version**: 1.0.0 | **Ratified**: 2026-04-28 | **Last Amended**: 2026-04-28

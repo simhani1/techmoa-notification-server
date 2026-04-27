@@ -95,6 +95,17 @@
 - **FR-006**: System MUST authenticate users via [NEEDS CLARIFICATION: auth method not specified - email/password, SSO, OAuth?]
 - **FR-007**: System MUST retain user data for [NEEDS CLARIFICATION: retention period not specified]
 
+### Quality, Test & Performance Requirements
+
+- **QT-001**: Feature behavior and key failure paths MUST be covered by
+  reproducible tests.
+- **QT-002**: Integration points, asynchronous flows, and external dependencies
+  MUST define contract or integration test coverage.
+- **QT-003**: Performance-sensitive paths MUST include measurable success
+  criteria or explicitly state why no performance constraint applies.
+- **QT-004**: Requirements MUST avoid unnecessary implementation complexity and
+  preserve predictable function and module behavior.
+
 ### Key Entities *(include if feature involves data)*
 
 - **[Entity 1]**: [What it represents, key attributes without implementation]

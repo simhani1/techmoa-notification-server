@@ -31,7 +31,16 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+- **Clarity & Simplicity**: Does the plan avoid unnecessary abstractions,
+  unused extension points, and unclear module boundaries?
+- **Testability**: Are required unit, integration, contract, and regression
+  tests identified for changed behavior and failure paths?
+- **Maintainability**: Are responsibilities, interfaces, error handling, and
+  data flow understandable and predictable?
+- **Performance**: Are measurable performance goals or constraints documented
+  for user-facing, database, network, async, or batch paths?
+- **Reproducibility**: Are environment variables, external dependencies, time,
+  randomness, and setup steps controlled or documented?
 
 ## Project Structure
 
