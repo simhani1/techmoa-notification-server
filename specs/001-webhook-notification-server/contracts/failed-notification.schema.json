@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://techmoa.site/contracts/failed-notification.schema.json",
+  "title": "FailedNotification",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "originalPayload",
+    "failureCause",
+    "recordedAt"
+  ],
+  "properties": {
+    "originalPayload": {
+      "$ref": "notification-event.schema.json"
+    },
+    "failureCause": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "deliveryKey",
+        "articleId",
+        "webhookUrlHash",
+        "errorMessage",
+        "failedAt"
+      ],
+      "properties": {
+        "deliveryKey": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Deterministic key derived from articleId and webhookUrl."
+        },
+        "articleId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "webhookUrlHash": {
+          "type": "string",
+          "minLength": 1
+        },
+        "responseStatusCode": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 100,
+          "maximum": 599
+        },
+        "errorMessage": {
+          "type": "string",
+          "minLength": 1
+        },
+        "failedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "eventSource": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Broker source position such as topic/partition/offset."
+        }
+      }
+    },
+    "recordedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}
