@@ -21,7 +21,8 @@
         "articleId",
         "webhookUrlHash",
         "errorMessage",
-        "failedAt"
+        "failedAt",
+        "eventSource"
       ],
       "properties": {
         "deliveryKey": {
@@ -54,10 +55,8 @@
           "format": "date-time"
         },
         "eventSource": {
-          "type": [
-            "string",
-            "null"
-          ],
+          "type": "string",
+          "minLength": 1,
           "description": "Broker source position such as topic/partition/offset."
         }
       }

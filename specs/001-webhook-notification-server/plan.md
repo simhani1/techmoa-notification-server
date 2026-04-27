@@ -15,8 +15,8 @@ Build an independent Kotlin + Spring Boot notification server that consumes Tech
 **Testing**: JUnit 5, kotlin-test-junit5, Spring Kafka Test, Spring WebMVC Test  
 **Target Platform**: JVM server application  
 **Project Type**: single Spring Boot web/service application  
-**Performance Goals**: For normal webhook receivers, begin delivery immediately after `OutboxPayload` consumption and complete success/failure classification within the configured webhook timeout  
-**Constraints**: Exactly HTTP 200 OK is success; no automatic retry in MVP; `.env` is local-only and ignored by git; `.env.example` documents required variables; `application.yaml` will import `.env` as optional properties; default deployment assumes one application instance  
+**Performance Goals**: For normal webhook receivers, begin delivery immediately after `OutboxPayload` consumption and complete success/failure classification within the configured total webhook request timeout  
+**Constraints**: Exactly HTTP 200 OK is success; no automatic retry in MVP; `.env` is local-only and ignored by git; `.env.example` documents required variables; `application.yaml` will import `.env` as optional properties; default deployment assumes one application instance; failure-target publish failure must not be acknowledged as a successful input event  
 **Scale/Scope**: MVP handles one `OutboxPayload` event stream, Discord Webhook delivery, failure recording, metrics, and structured logs; multi-instance duplicate reduction remains an architecture consideration
 
 ## Constitution Check
@@ -53,8 +53,8 @@ specs/001-webhook-notification-server/
 src/main/kotlin/site/techmoa/notification_server/
 ├── NotificationServerApplication.kt
 ├── config/
-│   ├── EnvConfig.kt
 │   ├── KafkaConfig.kt
+│   ├── NotificationProperties.kt
 │   └── WebhookClientConfig.kt
 ├── notification/
 │   ├── application/
