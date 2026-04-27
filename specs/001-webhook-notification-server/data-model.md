@@ -39,7 +39,7 @@ payload. It is used for duplicate tracking and operator analysis.
 ### Validation Rules
 
 - `deliveryKey` must be stable for the same `articleId` and `webhookUrl`.
-- `eventSource` should be present when the event transport can provide it.
+- `eventSource` is required for Kafka-consumed events and uses the `topic/partition/offset` format.
 - Logs and metrics should use `webhookUrlHash` instead of raw webhook URL.
 
 ## DiscordWebhookPayload
@@ -98,7 +98,7 @@ Captures the reason a delivery attempt failed.
 
 ### Validation Rules
 
-- `deliveryKey`, `articleId`, `webhookUrlHash`, `errorMessage`, and `failedAt` are required.
+- `deliveryKey`, `articleId`, `webhookUrlHash`, `errorMessage`, `failedAt`, and `eventSource` are required.
 - `responseStatusCode` may be absent for network exceptions and timeouts.
 
 ## FailedNotification
@@ -124,9 +124,9 @@ Represents counters used by operators.
 ### Counters
 
 - `notifications.consumed`
-- `webhook.delivery.succeeded`
-- `webhook.delivery.failed`
-- `failed-notification.recorded`
+- `notifications.webhook.succeeded`
+- `notifications.webhook.failed`
+- `notifications.failure.recorded`
 
 ### Tags
 

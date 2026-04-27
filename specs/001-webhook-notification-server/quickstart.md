@@ -40,6 +40,13 @@ The implementation should import `.env` from Spring configuration with an option
 ./gradlew test
 ```
 
+Last verified locally on 2026-04-28:
+
+```text
+./gradlew test
+BUILD SUCCESSFUL
+```
+
 ## Manual Verification Flow
 
 1. Start Kafka and the webhook stub.
