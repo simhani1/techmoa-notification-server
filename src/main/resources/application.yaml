@@ -1,3 +1,32 @@
 spring:
+  config:
+    import: optional:file:.env[.properties]
   application:
     name: notification-server
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: ${NOTIFICATION_CONSUMER_GROUP:techmoa-notification-server}
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      properties:
+        spring.json.trusted.packages: site.techmoa.notification_server.notification.domain
+    producer:
+      properties:
+        spring.json.add.type.headers: false
+
+notification:
+  event-topic: ${NOTIFICATION_EVENT_TOPIC:techmoa.notification.events}
+  failed-topic: ${FAILED_NOTIFICATION_TOPIC:techmoa.notification.failed}
+  consumer-group: ${NOTIFICATION_CONSUMER_GROUP:techmoa-notification-server}
+  webhook-request-timeout-ms: ${WEBHOOK_REQUEST_TIMEOUT_MS:3000}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+logging:
+  level:
+    site.techmoa.notification_server: ${LOG_LEVEL:INFO}

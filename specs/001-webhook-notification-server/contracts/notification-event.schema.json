@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://techmoa.site/contracts/notification-event.schema.json",
+  "title": "OutboxPayload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "articleId",
+    "title",
+    "link",
+    "pubDate",
+    "blogName",
+    "webhookUrl"
+  ],
+  "properties": {
+    "articleId": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "link": {
+      "type": "string",
+      "format": "uri"
+    },
+    "pubDate": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Article publication timestamp as epoch milliseconds."
+    },
+    "blogName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "webhookUrl": {
+      "type": "string",
+      "format": "uri"
+    }
+  }
+}
